@@ -1,20 +1,81 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# SocietyFlow Resident App
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+A React Native mobile application for society/apartment residents to manage visitors, bills, complaints, community, polls, marketplace, and more.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+---
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Tech Stack
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+| Layer | Technology |
+|---|---|
+| Framework | React Native 0.74.1 |
+| Language | JavaScript (JSX) |
+| Navigation | React Navigation 6 (Native Stack + Bottom Tabs) |
+| HTTP Client | Axios |
+| Local Storage | AsyncStorage |
+| UI Icons | MaterialCommunityIcons (react-native-vector-icons) |
+| Gradients | react-native-linear-gradient |
+| Real-time | Socket.IO client (fallback: REST polling) |
+| Build | Android Gradle (Kotlin/Java bridge) |
+
+---
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+
+- JDK 17
+- Android Studio + SDK
+- ADB (for device deployment)
+
+### Install & Run
+
+```bash
+# Install dependencies
+npm install
+
+# Start Metro bundler
+npx react-native start
+
+# Deploy to connected Android device (new terminal)
+npm run android
+```
+
+### Wireless ADB (for wireless device)
+```bash
+adb connect 192.168.1.35:40895
+adb reverse tcp:8081 tcp:8081
+npm run android
+```
+
+---
+
+## Backend
+
+**Base URL:** `http://api.societyflow.in:5000`  
+**Auth:** JWT Bearer token stored in AsyncStorage (`token` key)  
+**Uploads URL:** `http://api.societyflow.in` (no port 5000 for static files)
+
+> See `DEVELOPER_GUIDE.md` for full API inventory and screen-by-screen logic.
+
+---
+
+## Folder Structure
+
+```
+src/
+  screens/        All screen components grouped by feature
+  components/     Shared reusable UI components
+  navigation/     Navigator config + global sidebar + notification context
+  services/       API client, billing utils, notifications, socket
+  hooks/          Custom React hooks
+  theme/          Design tokens (colors, radius, shadow, spacing)
+  utils/          Helper utilities and color constants
+  assets/         Images, logos, sounds
+```
+
+---
+
+## Package ID
+
+`com.societyflowresident`
